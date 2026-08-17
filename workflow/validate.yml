@@ -1,0 +1,20 @@
+name: Validate Definitions JSON
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install Ajv CLI
+        run: npm install -g ajv-cli
+      - name: Validate JSON Schema
+        run: ajv validate -s shared/practice-definitions.schema.json -d shared/practice-definitions.json --spec=draft07

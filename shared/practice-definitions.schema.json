@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PracticeDefinitions",
+  "type": "object",
+  "required": ["schemaVersion", "version", "targets", "goalPresets"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "version": {
+      "type": "string"
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "displayName",
+          "unit",
+          "defaultGoal",
+          "defaultMode",
+          "baseMerit",
+          "meritMultiplier",
+          "inputUnit",
+          "countRule",
+          "toolCompatibility",
+          "order",
+          "enabled"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "displayName": { "type": "string" },
+          "floatingText": { "type": "string" },
+          "unit": { "type": "string" },
+          "defaultGoal": { "type": "integer" },
+          "defaultMode": { "type": "string" },
+          "charCount": { "type": ["integer", "null"] },
+          "baseSeconds": { "type": "number" },
+          "baseMerit": { "type": "integer" },
+          "meritMultiplier": { "type": "number" },
+          "inputUnit": { "type": "string" },
+          "countRule": { "type": "string" },
+          "dharmaGate": { "type": "string" },
+          "presetType": { "type": "string" },
+          "toolCompatibility": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "order": { "type": "integer" },
+          "enabled": { "type": "boolean" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "goalPresets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "integer" }
+      }
+    }
+  },
+  "additionalProperties": false
+}
