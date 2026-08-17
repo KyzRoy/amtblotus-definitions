@@ -3,7 +3,7 @@ set -e
 
 echo "=== [1/2] 正在執行 JSON Schema 驗證 ==="
 # 使用 ajv 驗證 practice-definitions.json 是否符合 schema 規範
-ajv validate -s shared/practice-definitions.schema.json -d shared/practice-definitions.json --spec=draft07
+ajv validate -s shared/practice-definitions.schema.json -d shared/practice-definitions.json
 
 if [ $? -eq 0 ]; then
   echo "✅ JSON Schema 驗證成功！"
