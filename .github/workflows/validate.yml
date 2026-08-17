@@ -17,4 +17,4 @@ jobs:
       - name: Install Ajv CLI
         run: npm install -g ajv-cli
       - name: Validate JSON Schema
-        run: ajv validate -s shared/practice-definitions.schema.json -d shared/practice-definitions.json --spec=draft07
+        run: ajv validate -s shared/practice-definitions.schema.json -d shared/practice-definitions.json
